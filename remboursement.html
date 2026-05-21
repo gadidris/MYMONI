@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUDJENGE - Traitement des Remboursements</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar animate-fade-in" style="background-color: var(--card-bg); padding: 15px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 onclick="window.location.href='dashboard.html'" style="font-size: 1.4rem; color: var(--text-main); cursor: pointer;">TUDJENGE <span style="color: var(--accent-gold); font-size: 0.9rem; font-weight: 400;">MayMoni</span></h1>
+        </div>
+        <div>
+            <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'" style="padding: 6px 14px; font-size: 0.85rem; background-color: #334155;">Retour Menu</button>
+        </div>
+    </nav>
+
+    <main style="max-width: 1200px; margin: 30px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 30px;">
+        
+        <section class="animate-fade-in">
+            <h2 style="font-size: 1.6rem; color: var(--text-main);">Module de Remboursement Réévalué</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Recalcul instantané de la valeur de sortie en devises selon le cours de l'Oracle.</p>
+        </section>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+            
+            <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 30px;" class="animate-scale-up">
+                <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px;">Engagements Actifs</h3>
+                
+                <div style="width: 100%; overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 12px; color: var(--text-muted); font-weight: 600;">Client</th>
+                                <th style="padding: 12px; color: var(--text-muted); font-weight: 600;">Dette (Or)</th>
+                                <th style="padding: 12px; color: var(--text-muted); font-weight: 600; text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loans-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="repayment-box" style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 30px;" class="animate-scale-up hidden">
+                <h3 style="font-size: 1.1rem; color: var(--accent-gold); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px;">Calcul de Sortie Réévalué</h3>
+                
+                <div style="background-color: #0f172a; padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px;">
+                    <span>Once Actuelle : <strong id="current-ounce-rate" style="color: var(--text-main);">0.00 $</strong></span>
+                    <span>Gramme Actuel : <strong id="current-gram-rate" style="color: var(--text-main);">0.00 $</strong></span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem; color: var(--text-main); border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                    <p>Fiche emprunteur : <strong id="rep-client-name" style="color: var(--accent-blue);">-</strong></p>
+                    <p>Poids d'Or enregistré (Bloqué) : <strong id="rep-gold-weight" style="color: var(--accent-gold); font-size: 1.1rem;">0.0000</strong> <strong>g</strong></p>
+                    <p>Valeur historique octroyée : <span id="rep-initial-usd" style="color: var(--text-muted);">0.00</span> $ USD</p>
+                </div>
+
+                <div style="background-color: rgba(16, 185, 129, 0.03); border: 1px dashed #10b981; border-radius: 6px; padding: 20px; margin-top: 20px;">
+                    <h4 style="color: #10b981; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px;">Valeur de Sortie Due</h4>
+                    <p style="font-size: 2.2rem; font-weight: 700; color: var(--text-main); margin: 5px 0;"><span id="final-repayment-usd">0.00</span> <span style="font-size: 1.2rem; color: var(--text-muted); font-weight: 400;">$ USD</span></p>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">Cette somme correspond à la contre-valeur exacte du poids d'or initial calculé au taux boursier de cet instant.</p>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" onclick="fermerPanneauRemboursement()" style="background-color: transparent; border: 1px solid var(--border-color);">Annuler</button>
+                    <button type="button" class="btn btn-primary" id="btn-valider-remboursement" style="background-color: #10b981;">Encaisser et Solder</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="remboursement.js"></script>
+</body>
+</html>

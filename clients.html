@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUDJENGE - Fiche Clientèle KYC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar animate-fade-in" style="background-color: var(--card-bg); padding: 15px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 onclick="window.location.href='dashboard.html'" style="font-size: 1.4rem; color: var(--text-main); cursor: pointer;">TUDJENGE <span style="color: var(--accent-gold); font-size: 0.9rem; font-weight: 400;">MayMoni</span></h1>
+        </div>
+        <div>
+            <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'" style="padding: 6px 14px; font-size: 0.85rem; background-color: #334155;">Retour Menu</button>
+        </div>
+    </nav>
+
+    <main style="max-width: 1200px; margin: 30px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 30px;">
+        
+        <section class="animate-fade-in">
+            <h2 style="font-size: 1.6rem; color: var(--text-main);">Gestion de la Clientèle (KYC)</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Enregistrement obligatoire avant toute opération d'octroi de crédit indexé.</p>
+        </section>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+            
+            <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 30px;" class="animate-scale-up">
+                <h3 style="font-size: 1.1rem; color: var(--accent-gold); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px;">Nouveau Profil Client</h3>
+                <form id="client-form">
+                    <div class="input-group">
+                        <label for="client-name">Nom complet (Nom / Post-nom)</label>
+                        <input type="text" id="client-name" required placeholder="Ex: Monsieur Mukendi">
+                    </div>
+                    <div class="input-group">
+                        <label for="client-phone">Numéro de Téléphone (Unique)</label>
+                        <input type="tel" id="client-phone" required placeholder="Ex: +243 812 345 678">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">
+                        Inscrire au Registre de Confiance
+                    </button>
+                </form>
+            </div>
+
+            <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 30px;" class="animate-scale-up" style="animation-delay: 0.1s;">
+                <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px;">Répertoire des Emprunteurs</h3>
+                
+                <div style="width: 100%; overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 12px; color: var(--text-muted); font-weight: 600;">ID</th>
+                                <th style="padding: 12px; color: var(--text-muted); font-weight: 600;">Nom complet</th>
+                                <th style="padding: 12px; color: var(--text-muted); font-weight: 600;">Téléphone</th>
+                                <th style="padding: 12px; color: var(--text-muted); font-weight: 600; text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="clients.js"></script>
+</body>
+</html>

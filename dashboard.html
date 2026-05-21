@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUDJENGE - Espace de Gestion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar animate-fade-in" style="background-color: var(--card-bg); padding: 15px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 style="font-size: 1.4rem; color: var(--text-main);">TUDJENGE <span style="color: var(--accent-gold); font-size: 0.9rem; font-weight: 400;">MayMoni</span></h1>
+        </div>
+        <div style="color: var(--text-muted); font-size: 0.9rem;">
+            Agent : <span id="display-agent-name" style="color: var(--text-main); font-weight: 600;">-</span> 
+            (<span id="display-agent-id">-</span>)
+        </div>
+    </nav>
+
+    <main style="max-width: 1200px; margin: 30px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 30px;">
+        
+        <div id="oracle-status-box" style="padding: 12px; border-radius: 6px; font-size: 0.9rem; text-align: center; background-color: #1e293b; border: 1px solid var(--border-color);">
+            Connexion à l'Oracle financier mondial (GoldAPI) en cours...
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;" class="animate-scale-up">
+            <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 25px;">
+                <h3 style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Cours Mondial de l'Or</h3>
+                <p style="font-size: 2.2rem; font-weight: 700; color: var(--text-main);"><span id="gold-ounce-price">0.00</span> <span style="font-size: 1.2rem; color: var(--text-muted); font-weight: 400;">$ / Once</span></p>
+            </div>
+            
+            <div style="background-color: var(--card-bg); border: 1px solid var(--accent-gold); border-radius: 8px; padding: 25px;">
+                <h3 style="color: var(--accent-gold); font-size: 0.9rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Valeur Standard du Gramme</h3>
+                <p style="font-size: 2.2rem; font-weight: 700; color: var(--text-main);"><span id="gold-gram-price">0.00</span> <span style="font-size: 1.2rem; color: var(--text-muted); font-weight: 400;">$ / Gramme</span></p>
+            </div>
+        </div>
+
+        <section class="animate-scale-up" style="animation-delay: 0.1s;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: var(--text-muted);">Modules Opérationnels</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                
+                <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 15px;">
+                    <div>
+                        <h4 style="color: var(--text-main); margin-bottom: 5px;">Fiche Clientèle & Octroi</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">Inscrire un emprunteur au registre KYC et réaliser une indexation de dette sur l'or.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.location.href='clients.html'" style="width: 100%;">Ouvrir le registre</button>
+                </div>
+
+                <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 15px;">
+                    <div>
+                        <h4 style="color: var(--text-main); margin-bottom: 5px;">Remboursements Réévalués</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">Calculer la valeur de sortie à la minute et solder les engagements des clients.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.location.href='remboursement.html'" style="width: 100%; background-color: var(--accent-gold); color: #000;">Accéder aux paiements</button>
+                </div>
+
+                <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 15px;">
+                    <div>
+                        <h4 style="color: var(--text-main); margin-bottom: 5px;">Indicateurs de Portefeuille</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;">Suivre le volume total de réserve d'or actif géré par l'institution.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.location.href='stats.html'" style="width: 100%; background-color: #475569;">Voir les statistiques</button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

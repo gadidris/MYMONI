@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUDJENGE - Octroi de Crédit Indexé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar animate-fade-in" style="background-color: var(--card-bg); padding: 15px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 onclick="window.location.href='dashboard.html'" style="font-size: 1.4rem; color: var(--text-main); cursor: pointer;">TUDJENGE <span style="color: var(--accent-gold); font-size: 0.9rem; font-weight: 400;">MayMoni</span></h1>
+        </div>
+        <div>
+            <button class="btn btn-secondary" onclick="window.location.href='clients.html'" style="padding: 6px 14px; font-size: 0.85rem; background-color: #334155;">Retour aux clients</button>
+        </div>
+    </nav>
+
+    <main style="max-width: 1200px; margin: 30px auto; padding: 0 20px; display: flex; flex-direction: column; align-items: center;">
+        
+        <div style="width: 100%; max-width: 600px; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 30px;" class="animate-scale-up">
+            
+            <div style="font-size: 1.1rem; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); color: var(--text-main);">
+                Dossier de crédit pour : <span id="target-client-name" style="color: var(--accent-gold); font-weight: 700;">Chargement...</span>
+            </div>
+
+            <form id="loan-form" style="margin-top: 20px;">
+                
+                <div style="background-color: #0f172a; padding: 15px; border-radius: 6px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+                    <span>Cours de l'Once (API) : <strong id="current-ounce-display" style="color: var(--text-main);">0.00 $</strong></span>
+                    <span>Prix du Gramme : <strong id="current-gram-display" style="color: var(--text-main);">0.00 $</strong></span>
+                </div>
+
+                <div class="input-group" style="margin-top: 20px;">
+                    <label for="loan-amount">Montant à prêter au client ($ USD)</label>
+                    <input type="number" id="loan-amount" required min="1" step="any" placeholder="Entrez le montant en dollars">
+                </div>
+
+                <div style="background-color: rgba(245, 158, 11, 0.03); border: 1px dashed var(--accent-gold); border-radius: 6px; padding: 20px; margin-top: 20px;">
+                    <h4 style="color: var(--accent-gold); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Dette Verrouillée en Or</h4>
+                    <p style="font-size: 1.1rem; color: var(--text-main);">Le client devra une valeur fixe de :</p>
+                    <p style="font-size: 2rem; font-weight: 700; color: #10b981; margin: 10px 0;"><span id="gold-weight-result">0.0000</span> <span style="font-size: 1.2rem; color: var(--text-muted); font-weight: 400;">g d'Or</span></p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">Formule appliquée : Montant du Prêt / Prix du Gramme d'Or issu de l'Oracle.</p>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='clients.html'" style="background-color: transparent; border: 1px solid var(--border-color);">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Valider et Engager l'Or</button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+    <script src="octroi.js"></script>
+</body>
+</html>

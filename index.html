@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUDJENGE - Inscription Agent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <div class="auth-container animate-scale-up">
+        <div class="auth-header">
+            <h2>TUDJENGE</h2>
+            <p>Système d'Indexation Or (MayMoni)</p>
+        </div>
+
+        <form id="register-form">
+            <div class="input-group">
+                <label for="agent-name">Nom Complet de l'Agent</label>
+                <input type="text" id="agent-name" required placeholder="Ex: Isaac Bangwa">
+            </div>
+
+            <div class="input-group">
+                <label for="agent-id">Identifiant de Connexion unique</label>
+                <input type="text" id="agent-id" required placeholder="Ex: agent_01">
+            </div>
+
+            <div class="input-group">
+                <label for="gold-api-key">Clé d'accès GoldAPI.io (Oracle)</label>
+                <input type="password" id="gold-api-key" required placeholder="Collez votre token goldapi-xxxx-io">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                Créer la session et Ouvrir l'Espace de Gestion
+            </button>
+        </form>
+    </div>
+
+    <script src="register.js"></script>
+</body>
+</html>

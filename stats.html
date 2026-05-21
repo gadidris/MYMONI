@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUDJENGE - Indicateurs & Statistiques</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar animate-fade-in" style="background-color: var(--card-bg); padding: 15px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 onclick="window.location.href='dashboard.html'" style="font-size: 1.4rem; color: var(--text-main); cursor: pointer;">TUDJENGE <span style="color: var(--accent-gold); font-size: 0.9rem; font-weight: 400;">MayMoni</span></h1>
+        </div>
+        <div>
+            <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'" style="padding: 6px 14px; font-size: 0.85rem; background-color: #334155;">Retour Menu</button>
+        </div>
+    </nav>
+
+    <main style="max-width: 1200px; margin: 30px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 30px;">
+        
+        <section class="animate-fade-in">
+            <h2 style="font-size: 1.6rem; color: var(--text-main);">Tableau de Bord de Supervision</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Analyse globale de la réserve de couverture en Or et performance du portefeuille.</p>
+        </section>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;" class="animate-scale-up">
+            
+            <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 25px;">
+                <h4 style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">Réserve d'Or Total Actif</h4>
+                <p style="font-size: 2.2rem; font-weight: 700; color: var(--accent-gold);"><span id="stat-total-gold">0.0000</span> <span style="font-size: 1.2rem; font-weight: 400;">g</span></p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Masse totale d'or physique due par les clients actifs</p>
+            </div>
+            
+            <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 25px;">
+                <h4 style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">Valeur Réévaluée du Portefeuille</h4>
+                <p style="font-size: 2.2rem; font-weight: 700; color: #10b981;"><span id="stat-total-usd">0.00</span> <span style="font-size: 1.2rem; font-weight: 400;">$</span></p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Contre-valeur financière globale au cours actuel</p>
+            </div>
+
+            <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 25px;">
+                <h4 style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">Volume d'Octroi Initial</h4>
+                <p style="font-size: 2.2rem; font-weight: 700; color: var(--accent-blue);"><span id="stat-initial-usd">0.00</span> <span style="font-size: 1.2rem; font-weight: 400;">$</span></p>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Cumul historique des dollars prêtés au départ</p>
+            </div>
+
+        </div>
+
+        <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 30px;" class="animate-scale-up" style="animation-delay: 0.1s;">
+            <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px;">Registre Global des Engagements</h3>
+            
+            <div style="width: 100%; overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--border-color);">
+                            <th style="padding: 12px; color: var(--text-muted); font-weight: 600;">ID Référence</th>
+                            <th style="padding: 12px; color: var(--text-muted); font-weight: 600;">Nom Emprunteur</th>
+                            <th style="padding: 12px; color: var(--text-muted); font-weight: 600;">Dette Verrouillée</th>
+                            <th style="padding: 12px; color: var(--text-muted); font-weight: 600;">Capital Prêté Initial</th>
+                            <th style="padding: 12px; color: var(--text-muted); font-weight: 600; text-align: right;">Statut du Dossier</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stats-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="stats.js"></script>
+</body>
+</html>
